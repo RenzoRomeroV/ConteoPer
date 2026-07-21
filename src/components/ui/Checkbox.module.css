@@ -1,0 +1,63 @@
+.checkboxWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkboxInput {
+  display: none;
+}
+
+.customCheckbox {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--surface);
+}
+
+.checkboxInput:checked + .customCheckbox {
+  background: var(--warning); /* Usaremos amarillo mostaza como en la captura */
+  border-color: var(--warning);
+}
+
+.checkboxInput:checked + .customCheckbox .checkmark {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.checkmark {
+  width: 14px;
+  height: 14px;
+  stroke: var(--background);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.3s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+.labelContainer {
+  display: flex;
+  align-items: baseline;
+}
+
+.label {
+  font-size: 1rem;
+  color: var(--foreground);
+  transition: color 0.3s ease;
+}
+
+.checkboxInput:checked ~ .labelContainer .label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
